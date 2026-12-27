@@ -1,0 +1,137 @@
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname HQ_Router
+!
+!
+!
+enable password 123
+!
+!
+!
+ip dhcp excluded-address 10.10.20.1 10.10.20.10
+ip dhcp excluded-address 10.10.20.254
+ip dhcp excluded-address 10.10.40.1 10.10.40.10
+ip dhcp excluded-address 10.10.40.254
+ip dhcp excluded-address 10.10.50.1 10.10.50.10
+ip dhcp excluded-address 10.10.50.254
+ip dhcp excluded-address 10.10.60.1 10.10.60.10
+ip dhcp excluded-address 10.10.60.254
+ip dhcp excluded-address 10.10.70.1 10.10.70.10
+ip dhcp excluded-address 10.10.70.254
+!
+ip dhcp pool Vlan20
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.254
+ dns-server 8.8.8.8
+ip dhcp pool Vlan40
+ network 10.10.40.0 255.255.255.0
+ default-router 10.10.40.254
+ dns-server 8.8.8.8
+ip dhcp pool Vlan50
+ network 10.10.50.0 255.255.255.0
+ default-router 10.10.50.254
+ dns-server 8.8.8.8
+ip dhcp pool Vlan60
+ network 10.10.60.0 255.255.255.0
+ default-router 10.10.60.254
+ dns-server 8.8.8.8
+ip dhcp pool Vlan70
+ network 10.10.70.0 255.255.255.0
+ default-router 10.10.70.254
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.20
+ encapsulation dot1Q 20
+ ip address 10.10.20.254 255.255.255.0
+!
+interface GigabitEthernet0/0/0.40
+ encapsulation dot1Q 40
+ ip address 10.10.40.254 255.255.255.0
+!
+interface GigabitEthernet0/0/0.50
+ encapsulation dot1Q 50
+ ip address 10.10.50.254 255.255.255.0
+!
+interface GigabitEthernet0/0/0.60
+ encapsulation dot1Q 60
+ ip address 10.10.60.254 255.255.255.0
+!
+interface GigabitEthernet0/0/0.70
+ encapsulation dot1Q 70
+ ip address 10.10.70.254 255.255.255.0
+!
+interface GigabitEthernet0/0/0.100
+ encapsulation dot1Q 100
+ ip address 10.10.100.254 255.255.255.0
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ password 123
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 123
+ login
+!
+!
+!
+end
